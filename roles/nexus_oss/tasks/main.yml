@@ -67,7 +67,7 @@
   when: (nexus_data_dir_contents.matched == 0) and nexus_delete_default_repos
 
 - name: Provisioning (ldap, content selectors, blobstores, prepare privileges)
-  when: nexus_run_provisionning | default(true) | bool
+  when: nexus_run_provisioning | default(true) | bool
   tags:
     - provision
     - blobstores
@@ -159,8 +159,8 @@
   ansible.builtin.include_tasks: nexus-restore.yml
   when: nexus_restore_point is defined
 
-- name: Provisionning part 2 (cleanup policies, repositories, privileges, roles, routing rules)
-  when: nexus_run_provisionning | default(true) | bool
+- name: Provisioning part 2 (cleanup policies, repositories, privileges, roles, routing rules)
+  when: nexus_run_provisioning | default(true) | bool
   tags:
     - provision
     - repos
