@@ -5,6 +5,14 @@
   register: nexus_latest_link
   check_mode: false
 
+- name: 'Ensure Nexus dependencies'
+  ansible.builtin.package:
+    name:
+      - 'rsync'
+      - 'tar'
+      - 'unzip'
+    state: 'present'
+
 - name: Register current running version if any
   ansible.builtin.set_fact:
     nexus_version_running: >-
